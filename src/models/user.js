@@ -47,7 +47,7 @@ const userSchema = new Schema(
     },
     gender: {
       type: String,
-      emums: {
+      emum: {
         values: ["male", "female", "others"],
         message: `{VALUE} is not a valid gender type`
       }
