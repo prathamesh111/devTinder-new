@@ -18,13 +18,17 @@ const userAuth = async (req, res, next) => {
     const user = await User.findById(_id);
 
     if (!user) {
-      throw new Error("User not found");
+      return res.status(401).send("Please log in");
     }
 
     // pass execution to next callback function
     req.user = user;
     next();
   } catch (err) {
+    // expired, malformed or tampered token
+    if (err instanceof jwt.JsonWebTokenError) {
+      return res.status(401).send("Please log in");
+    }
     res.status(500).send("ERROR : " + err.message);
   }
 };
