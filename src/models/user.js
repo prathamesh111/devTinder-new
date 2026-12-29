@@ -75,6 +75,13 @@ const userSchema = new Schema(
   },
   {
     timestamps: true,
+    // never send the password hash in API responses
+    toJSON: {
+      transform: (doc, ret) => {
+        delete ret.password;
+        return ret;
+      },
+    },
   },
 );
 
